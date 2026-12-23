@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>徐畅畅 - 算法工程师 - 简历</title>
+<style>
+:root{--primary:#1a3a5c;--accent:#2E86DE;--text:#2D3748;--muted:#718096;--light:#f0f6fc;--border:#e2e8f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;color:var(--text);line-height:1.6;background:#f5f7fa;padding:40px 20px}
+.resume{max-width:820px;margin:0 auto;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.08);padding:48px 56px;border-radius:8px}
+@media print{body{background:#fff;padding:0}.resume{box-shadow:none;max-width:none;border-radius:0;padding:40px 48px}}
+
+/* 头部 */
+.header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:3px solid var(--primary)}
+.header h1{font-size:32px;color:var(--primary);letter-spacing:2px}
+.header .role{font-size:16px;color:var(--accent);font-weight:600;margin-top:4px}
+.header .meta{font-size:13px;color:var(--muted);text-align:right;line-height:1.8}
+.header .meta span{margin-left:12px}
+
+/* 区块标题 */
+.section{margin-top:28px}
+.section h2{font-size:18px;color:var(--primary);padding-bottom:8px;border-bottom:1.5px solid var(--border);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section h2::before{content:"";width:4px;height:18px;background:var(--accent);border-radius:2px}
+
+/* 专业技能 */
+.skills{display:flex;flex-direction:column;gap:10px}
+.skill-row{display:grid;grid-template-columns:140px 1fr 60px;gap:12px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--border)}
+.skill-row:last-child{border-bottom:none}
+.skill-cat{font-weight:700;color:var(--primary);font-size:14px}
+.skill-desc{font-size:13px;color:var(--text);line-height:1.7}
+.skill-level{font-size:12px;color:var(--accent);font-weight:600;text-align:right}
+
+/* 工作经验 */
+.job{margin-bottom:20px}
+.job-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.job-name{font-size:16px;font-weight:700;color:var(--primary)}
+.job-role{font-size:13px;color:var(--accent);font-weight:600}
+.job-period{font-size:13px;color:var(--muted)}
+
+/* 项目 */
+.project{margin-bottom:24px;padding:20px;background:var(--light);border-radius:8px;border-left:4px solid var(--accent)}
+.project:last-child{margin-bottom:0}
+.proj-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.proj-name{font-size:15px;font-weight:700;color:var(--primary)}
+.proj-period{font-size:12px;color:var(--muted)}
+.proj-role{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.proj-bg{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:10px;padding-left:12px;border-left:2px solid var(--border)}
+.tech-stack{font-size:12px;color:var(--muted);margin-bottom:10px}
+.tech-stack span{background:var(--primary);color:#fff;padding:2px 8px;border-radius:3px;margin-right:4px;font-size:11px}
+.work-item{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:6px;padding-left:16px;position:relative}
+.work-item::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;background:var(--accent);border-radius:50%}
+.work-item .tag{font-weight:700;color:var(--primary);font-size:12px;background:#e8f0fc;padding:1px 6px;border-radius:3px;margin-right:6px}
+.proj-results{margin-top:10px;padding-top:8px;border-top:1px dashed var(--border)}
+.proj-results .res-title{font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px}
+.proj-results .res-item{font-size:13px;color:var(--text);line-height:1.7;padding-left:16px;position:relative;margin-bottom:4px}
+.proj-results .res-item::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* 教育经历 */
+.edu{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.edu-name{font-size:15px;font-weight:700;color:var(--primary)}
+.edu-info{font-size:13px;color:var(--muted)}
+.edu-period{font-size:13px;color:var(--muted)}
+
+/* 自我评价 */
+.eval{font-size:14px;color:var(--text);line-height:1.8;padding:16px 20px;background:var(--light);border-radius:8px;border-left:4px solid var(--accent)}
+</style>
+</head>
+<body>
+<div class="resume">
+
+  <!-- 头部 -->
+  <div class="header">
+    <div>
+      <h1>徐畅畅</h1>
+      <div class="role">Agent 算法工程师</div>
+    </div>
+    <div class="meta">
+      <span>男</span><span>2002/09</span><br>
+      <span>13686377628</span><br>
+      <span>tklkxcc@outlook.com</span><br>
+      <span>普通本科</span><span>工作经验：3 年</span>
+    </div>
+  </div>
+
+  <!-- 专业技能 -->
+  <div class="section">
+    <h2>专业技能</h2>
+    <div class="skills">
+      <div class="skill-row">
+        <div class="skill-cat">Agent 架构设计</div>
+        <div class="skill-desc">熟悉 LangGraph、LangChain 框架，具备 Agent 技能化架构、多会话隔离（ThreadIsolatedBackend）、虚拟路径沙箱、中间件链路设计及 MCP 工具集成经验</div>
+        <div class="skill-level">熟悉</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">RAG / 大模型应用</div>
+        <div class="skill-desc">掌握 RAG 核心流程，熟悉 BM25、Embedding、混合检索、Reranker、查询改写、父子块切分、HyDE、子查询及对话记忆等技术</div>
+        <div class="skill-level">熟悉</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">大模型平台</div>
+        <div class="skill-desc">熟悉 Coze、Dify、RAGFlow，具备 RAG、Agent 等大模型应用实践经验；熟悉 LangChain、LangGraph 框架</div>
+        <div class="skill-level">熟悉</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">NLP / 深度学习</div>
+        <div class="skill-desc">掌握 NLP、深度学习及机器学习基础，熟悉 Transformer、BERT、RoBERTa、BiLSTM 等模型，具备文本分类、模型训练、知识蒸馏及轻量化部署经验</div>
+        <div class="skill-level">熟悉</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">向量检索 / 数据库</div>
+        <div class="skill-desc">熟悉 Milvus、MySQL、Neo4j，具备向量数据库、知识库构建及数据处理经验</div>
+        <div class="skill-level">熟悉</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">模型部署</div>
+        <div class="skill-desc">熟悉 Python、PyTorch、FastAPI、ONNX Runtime、Redis，具备模型服务化部署、推理优化及缓存设计经验</div>
+        <div class="skill-level">熟悉</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">其他</div>
+        <div class="skill-desc">了解 Prompt Engineering、知识图谱、多 Agent 架构、MinerU 多模态文档解析、MCP 协议及大模型应用评估</div>
+        <div class="skill-level">了解</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工作经验 -->
+  <div class="section">
+    <h2>工作经验</h2>
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <span class="job-name">沐岚科技网络有限公司</span>
+          <span class="job-role">算法工程师</span>
+        </div>
+        <span class="job-period">2024/06 - 至今</span>
+      </div>
+
+      <!-- 项目1: 行政办公智能平台（新增） -->
+      <div class="project" style="border-left-color:#F39C12">
+        <div class="proj-title">
+          <span class="proj-name">行政办公智能平台</span>
+          <span class="proj-period">2026/06 - 至今</span>
+        </div>
+        <div class="proj-role">算法工程师 · 独立负责 Agent 架构设计与全链路开发</div>
+        <div class="proj-bg">项目背景：行政办公场景中文件归档、会议纪要、公文写作重复性高且格式不统一，多部门并发使用存在数据安全隐患。基于技能驱动架构构建 AI 智能助手平台，实现三大行政业务场景自动化，并以对话隔离机制保障多用户数据安全。</div>
+        <div class="tech-stack"><span>LangGraph</span><span>LangChain</span><span>Python</span><span>FastAPI</span><span>MCP</span></div>
+        <div class="work-item"><span class="tag">独立负责</span>技能化架构设计：设计 SKILL.md 技能定义体系，实现文件归档（file-archive）、会议纪要（meeting-minutes）、行政公文（official-document）三大业务技能，支持技能热加载与按需扩展，新增能力仅需添加技能文件无需改动核心代码</div>
+        <div class="work-item"><span class="tag">独立负责</span>对话隔离机制：设计 ThreadIsolatedBackend，基于 thread_id 实现线程级目录隔离（/te/{tid}/），每个会话拥有独立文件空间；构建虚拟路径沙箱，LLM 仅可见虚拟路径（/user_upload/、/skills/），真实磁盘路径完全隐藏，防止目录穿越越权访问</div>
+        <div class="work-item"><span class="tag">独立负责</span>中间件链路设计：实现 FileMiddle（路径虚拟↔真实双向转换、技能复制到线程目录）、ExecuteMiddle（run_command 子进程工作目录隔离）、SkillsMiddleware（技能加载注入）等中间件，保障数据流向安全可控</div>
+        <div class="work-item"><span class="tag">独立负责</span>路径双向转换机制：设计 change_file_path 虚拟/真实路径双向翻译，通过 virtual 参数区分内置工具（返回虚拟路径）与用户工具（返回真实路径），解决路径双重嵌套问题；统一子进程 cwd 与 backend 工作目录，防止 shell 命令污染项目目录</div>
+        <div class="work-item"><span class="tag">独立负责</span>业务技能实现：文件归档技能支持按年份/业务类型智能分类、先方案后执行的可控操作流程；会议纪要技能从非结构化文本提取议题/讨论/决定/待办，不虚构事实；行政公文技能支持通知/公告/请示等文书类型，缺失信息用占位符标注</div>
+        <div class="proj-results">
+          <div class="res-title">项目成果</div>
+          <div class="res-item">三大业务技能验证通过：文件归档正确分类移动、会议纪要结构化提取准确、行政公文格式规范</div>
+          <div class="res-item">对话隔离验证通过：多会话并发下文件互不可见，路径沙箱有效防止越权访问</div>
+          <div class="res-item">解决双 Backend 不统一、路径双重嵌套、子进程目录污染、技能加载顺序错位 4 项关键技术问题</div>
+        </div>
+      </div>
+
+      <!-- 项目2: 临床制度知识中枢 -->
+      <div class="project">
+        <div class="proj-title">
+          <span class="proj-name">临床制度知识中枢</span>
+          <span class="proj-period">2026/02 - 2026/06</span>
+        </div>
+        <div class="proj-role">算法工程师 · 独立负责 RAG 全链路设计与开发</div>
+        <div class="proj-bg">项目背景：临床诊疗规范更新频繁、医护人员流动性大，新人难以快速掌握最新制度。为此构建 RAG 智能问答系统，实现临床知识的精准检索与实时更新，提升医护人员知识获取效率。</div>
+        <div class="tech-stack"><span>FastAPI</span><span>Milvus</span><span>BGE-M3</span><span>BGE-Reranker</span><span>Redis</span><span>MySQL</span><span>Docker</span></div>
+        <div class="work-item"><span class="tag">独立负责</span>离线 FAQ 模块：针对临床术语缩写导致 BM25 关键词召回遗漏的问题，引入同义词归一化机制扩展查询词表，提升匹配准确率；设计 Redis 缓存 + TTL 机制，优化高频问题响应速度</div>
+        <div class="work-item"><span class="tag">独立负责</span>在线 RAG 模块：针对不同类型的用户提问需要走不同检索路径的问题，在 BM25 阶段先做 FAQ 直答与 RAG 检索的分流，再实现基于 RoBERTa 的 7 类意图分类（药物信息、规范指南、操作规范、检验检查、制度查询、行政流程、闲聊兜底），对低置信度输出触发规则兜底保障系统可用性；针对纯关键词检索无法处理语义近似问法的瓶颈，集成 BGE-M3 稠密 + 稀疏混合检索替代纯 BM25 方案，使用 Milvus HNSW 索引提升召回效率；接入 BGE-Reranker 重排序，设置分数阈值过滤低质量结果</div>
+        <div class="work-item"><span class="tag">独立负责</span>知识库管理：针对文档更新后重复入库的问题，实现增量更新机制，支持 md/txt/PDF 多格式文档解析入库；设计结构化主键策略（文件路径 MD5 + 页码 + 分块），保证幂等更新</div>
+        <div class="proj-results">
+          <div class="res-title">项目成果</div>
+          <div class="res-item">试点阶段知识库覆盖临床制度、规范指南 2 类文档，共计 53 条 FAQ + 22 篇文档</div>
+          <div class="res-item">基于 100 条人工标注问答对，使用 RAGAS 框架评估：忠实度 94.54%、答案相关性 89.11%、上下文精确率 96.87%、上下文召回率 96.77%</div>
+          <div class="res-item">完成 23 个核心模块单元测试（pytest + mock），聚焦纯逻辑验证</div>
+        </div>
+      </div>
+
+      <!-- 项目3: 电商售后工单 -->
+      <div class="project">
+        <div class="proj-title">
+          <span class="proj-name">电商售后工单智能分类系统</span>
+          <span class="proj-period">2025/10 - 2026/02</span>
+        </div>
+        <div class="proj-role">算法工程师 · 独立负责数据工程与模型训练</div>
+        <div class="proj-bg">项目背景：售后工单量大且文本非结构化，人工分拣效率低、成本高。基于 BERT 构建智能分类与路由中台，实现工单秒级自动归类与客服队列智能分配，降低人工成本并提升售后响应效率与分类一致性。</div>
+        <div class="tech-stack"><span>随机森林</span><span>TextCNN</span><span>BERT / RoBERTa</span><span>BiLSTM</span><span>LLM</span><span>FastAPI</span></div>
+        <div class="work-item"><span class="tag">独立负责</span>数据工程：针对原始售后工单数据噪声大、类别不均衡的问题，构建数据质量评估流程，完成重复样本剔除、缺失值处理及异常文本过滤；采用过采样与数据增强策略优化训练集分布，设计领域停用词表与文本预处理 Pipeline，保障数据可用性</div>
+        <div class="work-item"><span class="tag">独立负责</span>模型训练与调优：为验证文本分类任务可行性，独立构建随机森林基线模型（F1=65.6%）；主导 BERT 与 RoBERTa 多分类模型的训练与调优，通过消融实验对比不同预训练模型的领域适配效果，最终选用 RoBERTa 作为主模型</div>
+        <div class="work-item"><span class="tag">参与设计</span>模型压缩与部署：针对 RoBERTa 模型体积大、推理延迟高的问题，实施两阶段级联蒸馏压缩方案——第一阶段以 LLM 为教师模型对 RoBERTa 进行领域蒸馏，提升语义理解上限；第二阶段以优化后的 RoBERTa 为教师，向 BiLSTM 学生模型完成轻量化蒸馏。基于 FastAPI 封装模型异步推理服务，采用异步 I/O 与批处理优化高并发场景响应延迟；参与线上 AB 实验设计，根据实验反馈迭代模型策略</div>
+        <div class="proj-results">
+          <div class="res-title">项目成果</div>
+          <div class="res-item">完成随机森林、TextCNN、BERT、RoBERTa 对比实验，输出技术选型报告；RoBERTa 模型 F1 达到 93.17%，较随机森林基线提升 27.6 个百分点</div>
+          <div class="res-item">两阶段蒸馏后 BiLSTM 学生模型 F1 为 91.3%（较教师模型下降 1.87 个百分点），模型体积压缩至原 RoBERTa 的 26.7%，满足线上 serving 低延迟需求</div>
+        </div>
+      </div>
+
+      <!-- 项目4: 智途教育助手 -->
+      <div class="project">
+        <div class="proj-title">
+          <span class="proj-name">智途教育助手</span>
+          <span class="proj-period">2025/06 - 2025/09</span>
+        </div>
+        <div class="proj-role">算法工程师 · 独立负责 RAG 链路与场景设计</div>
+        <div class="proj-bg">项目背景：学生心理问题发现滞后，学情分析主观性强，个性化学习规划难以落地。融合 RAG 与多场景工作流编排构建教育助手，实现心理疏导可控回复、学情精准洞察与学习路径动态规划。</div>
+        <div class="tech-stack"><span>RAGFlow</span><span>Dify</span><span>BGE-M3</span></div>
+        <div class="work-item"><span class="tag">独立负责</span>RAG 链路搭建与优化：基于 RAGFlow 构建端到端检索增强流水线，负责文档解析、语义切片、向量索引与重排模块的调优；针对心理健康领域专业术语与口语化表达差异，优化 Embedding 模型与查询改写策略，提升复杂 Query 下的知识召回率</div>
+        <div class="work-item"><span class="tag">独立负责</span>多场景工作流设计：在 Dify 平台设计 3 场景工作流编排（心理疏导 / 学情分析 / 规划生成），独立完成心理疏导场景的情感引导 Prompt、学情分析的数据推理模板、规划生成的约束条件设计；引入拒绝回答与转人工机制——对自伤/危机话题强制转人工心理咨询师，保障教育合规性</div>
+        <div class="work-item"><span class="tag">独立负责</span>效果评估与迭代：收集并分析 237 组真实师生对话 Bad Case，建立回复质量评估标准（相关性 / 安全性 / 共情度），基于反馈数据持续优化知识库覆盖度与 Prompt 模板，推动对话满意度提升</div>
+        <div class="proj-results">
+          <div class="res-title">项目成果</div>
+          <div class="res-item">搭建教育领域专属 RAG 知识库，支持 PDF / Word / 网页等多格式文档解析，检索片段相关性较 BM25 基线提升 15%</div>
+          <div class="res-item">基于 Dify 完成 3 大场景工作流上线，心理疏导场景平均对话轮次 6-8 轮，基于 237 份用户反馈问卷评估满意度达 4.5/5.0</div>
+          <div class="res-item">学情分析功能实现从人工处理到自动化生成的转变，基于 50 组人工校验报告评估，生成准确率达 92%，已覆盖试点班级 500+ 学生</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 教育经历 -->
+  <div class="section">
+    <h2>教育经历</h2>
+    <div class="edu">
+      <div>
+        <div class="edu-name">山东女子学院</div>
+        <div class="edu-info">软件工程 · 统招本科</div>
+      </div>
+      <div class="edu-period">2021/09 - 2025/06</div>
+    </div>
+  </div>
+
+  <!-- 自我评价 -->
+  <div class="section">
+    <h2>自我评价</h2>
+    <div class="eval">
+      3 年 AI 应用开发经验，主导 RAG 系统与 Agent 智能平台从 0 到 1 落地，具备从数据治理、模型训练到 Agent 架构设计与工程部署的全链路能力。在技能化架构、多会话隔离、路径沙箱等 Agent 工程化方面有深入实践。自学能力强，对新技术保持好奇心，能快速将前沿技术应用到实际项目中。抗压能力较强，遇到项目难题能冷静梳理、稳步推进。
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

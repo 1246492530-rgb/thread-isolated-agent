@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行政办公智能平台</title>
+<style>
+:root{
+  --primary:#1B3A5C;
+  --primary-dark:#0f2740;
+  --accent:#2E86DE;
+  --gold:#F39C12;
+  --bg:#F4F7FB;
+  --text:#2D3748;
+  --muted:#718096;
+  --white:#fff;
+  --green:#27AE60;
+  --orange:#E67E22;
+  --red:#E74C3C;
+  --light-blue:#EBF5FB;
+  --shadow:0 10px 40px rgba(27,58,92,.12);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;color:var(--text);background:var(--primary-dark);overflow:hidden}
+
+/* 幻灯片容器 */
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 80px;opacity:0;transform:translateX(60px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.slide.prev{transform:translateX(-60px)}
+
+/* 顶部标题条 */
+.slide-header{position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.slide-title{font-size:38px;font-weight:800;color:var(--primary);margin-bottom:8px;letter-spacing:1px}
+.slide-subtitle{font-size:16px;color:var(--gold);font-weight:600;margin-bottom:40px;letter-spacing:2px}
+
+/* 封面 */
+.cover{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 60%,#2c5282 100%);color:var(--white);text-align:center;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(243,156,18,.15),transparent 50%),radial-gradient(circle at 80% 70%,rgba(46,134,222,.2),transparent 50%)}
+.cover h1{font-size:72px;font-weight:900;margin-bottom:24px;position:relative;z-index:1;letter-spacing:4px;text-shadow:0 4px 20px rgba(0,0,0,.3)}
+.cover .tagline{font-size:24px;color:#a8c0d8;margin-bottom:16px;position:relative;z-index:1}
+.cover .skills-tag{font-size:20px;color:var(--gold);font-weight:600;letter-spacing:4px;position:relative;z-index:1}
+.cover .date{position:absolute;bottom:40px;left:0;right:0;font-size:14px;color:#5a7a9a;letter-spacing:2px}
+.cover .line{width:80px;height:4px;background:var(--gold);margin:0 auto 32px;border-radius:2px;position:relative;z-index:1}
+
+/* 目录页 */
+.toc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:1100px}
+.toc-item{background:var(--white);padding:28px 32px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;border-left:6px solid var(--accent);transition:transform .3s}
+.toc-item:hover{transform:translateY(-4px)}
+.toc-num{font-size:42px;font-weight:900;color:var(--accent);min-width:60px}
+.toc-text .toc-title{font-size:24px;font-weight:700;color:var(--primary);margin-bottom:4px}
+.toc-text .toc-desc{font-size:14px;color:var(--muted)}
+
+/* 通用内容卡片 */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:1200px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;width:100%;max-width:1200px}
+.grid-3 .card{padding:28px 24px;text-align:center}
+
+/* 技能卡片 */
+.skill-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .3s}
+.skill-card:hover{transform:translateY(-6px)}
+.skill-head{padding:24px 20px;color:var(--white);text-align:center}
+.skill-head .icon{font-size:36px;margin-bottom:6px}
+.skill-head h3{font-size:22px;font-weight:800}
+.skill-head .en{font-size:11px;opacity:.8;margin-top:2px;letter-spacing:1px}
+.skill-body{padding:20px;font-size:14px;line-height:1.9;color:var(--text)}
+.c1{background:linear-gradient(135deg,#2E86DE,#5499c7)}
+.c2{background:linear-gradient(135deg,#27AE60,#52be80)}
+.c3{background:linear-gradient(135deg,#E67E22,#f0a35e)}
+
+/* 标题区 */
+.section-label{display:inline-block;font-size:13px;color:var(--white);background:var(--accent);padding:4px 14px;border-radius:20px;font-weight:600;letter-spacing:1px;margin-bottom:12px}
+.section-label.gold{background:var(--gold)}
+h2.big-title{font-size:40px;font-weight:900;color:var(--primary);margin-bottom:8px}
+p.lead{font-size:17px;color:var(--muted);margin-bottom:32px;max-width:900px;text-align:center}
+
+/* 列表 */
+.feature-list{list-style:none}
+.feature-list li{padding:10px 0 10px 28px;position:relative;font-size:15px;line-height:1.6;border-bottom:1px solid #edf2f7}
+.feature-list li:last-child{border-bottom:none}
+.feature-list li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.feature-list.gold li::before{background:var(--gold)}
+.feature-list.green li::before{background:var(--green)}
+
+/* 隔离核心页 */
+.iso-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;width:100%;max-width:1200px}
+.iso-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.iso-card .iso-head{padding:20px;color:var(--white);text-align:center;font-size:18px;font-weight:700}
+.iso-card .iso-body{padding:22px;font-size:14px;line-height:1.8;color:var(--text)}
+.warn-box{background:#FDECEA;border:1px solid #f5b7b1;border-radius:12px;padding:18px 24px;margin-bottom:28px;width:100%;max-width:1200px}
+.warn-box .warn-title{color:var(--red);font-weight:700;font-size:16px;margin-bottom:6px}
+.warn-box p{color:#a04030;font-size:14px;line-height:1.6}
+
+/* 路径沙箱 */
+.path-grid{display:grid;grid-template-columns:1fr 60px 1fr;gap:16px;width:100%;max-width:1200px;align-items:center}
+.path-box{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.path-box h4{font-size:17px;font-weight:700;margin-bottom:14px}
+.path-box pre{font-family:"Consolas",monospace;font-size:13px;line-height:1.7;color:var(--primary);background:#f0f6fc;padding:16px;border-radius:10px;white-space:pre}
+.arrow{text-align:center;font-size:36px;color:var(--gold);font-weight:700}
+.trans-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:1200px;margin-top:24px}
+
+/* 挑战表格 */
+.challenge{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1200px}
+.challenge-row{background:var(--white);border-radius:12px;box-shadow:var(--shadow);padding:18px 24px;display:grid;grid-template-columns:200px 1fr 1fr;gap:16px;align-items:center;border-left:6px solid var(--accent)}
+.challenge-row .c-title{font-size:16px;font-weight:700;color:var(--primary)}
+.challenge-row .c-prob{font-size:13px;color:var(--red);line-height:1.6}
+.challenge-row .c-sol{font-size:13px;color:var(--green);line-height:1.6}
+
+/* 验证表 */
+.verify-table{width:100%;max-width:1200px;border-collapse:separate;border-spacing:0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.verify-table th{background:var(--accent);color:var(--white);padding:16px;text-align:left;font-size:15px}
+.verify-table td{padding:14px 16px;font-size:14px;border-bottom:1px solid #edf2f7;background:var(--white)}
+.verify-table tr:nth-child(even) td{background:#f9fbfd}
+.verify-table .pass{color:var(--green);font-weight:700}
+.result-banner{background:var(--primary);color:var(--white);padding:18px;border-radius:12px;text-align:center;font-size:18px;font-weight:600;margin-top:24px;width:100%;max-width:1200px}
+
+/* 未来规划 */
+.future-row{display:flex;align-items:center;gap:16px;background:var(--white);border-radius:12px;padding:16px 22px;box-shadow:var(--shadow);width:100%;max-width:1200px;border-left:6px solid var(--gold)}
+.future-row .f-title{font-size:18px;font-weight:700;color:var(--primary);min-width:180px}
+.future-row .f-desc{font-size:14px;color:var(--muted)}
+
+/* 谢谢页 */
+.thanks{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:var(--white);text-align:center}
+.thanks h1{font-size:80px;font-weight:900;margin-bottom:16px;letter-spacing:8px}
+.thanks .sub{font-size:26px;color:var(--gold);font-weight:600;letter-spacing:4px}
+.thanks .qa{font-size:32px;color:#a8c0d8;margin-top:24px;letter-spacing:6px}
+
+/* 导航 */
+.nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100}
+.nav button{width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.15);color:var(--white);font-size:18px;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s}
+.nav button:hover{background:rgba(255,255,255,.3)}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:101;transition:width .4s}
+.page-indicator{position:fixed;bottom:28px;right:32px;color:rgba(255,255,255,.6);font-size:13px;z-index:100;letter-spacing:1px}
+
+/* 内容居中 */
+.center{display:flex;flex-direction:column;align-items:center;width:100%}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 封面 -->
+  <section class="slide cover active">
+    <h1>行政办公智能平台</h1>
+    <div class="line"></div>
+    <p class="tagline">技能驱动 · 会话隔离 · 多模态协同的行政办公 AI 助手</p>
+    <p class="skills-tag">文件归档 · 会议纪要 · 行政公文</p>
+    <p class="date">2026.09</p>
+  </section>
+
+  <!-- 2 目录 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label">CONTENTS</span>
+    <h2 class="big-title">目录</h2>
+    <div class="toc-wrap">
+      <div class="toc-item"><div class="toc-num">01</div><div class="toc-text"><div class="toc-title">项目背景</div><div class="toc-desc">行政办公痛点与平台目标</div></div></div>
+      <div class="toc-item" style="border-color:var(--gold)"><div class="toc-num" style="color:var(--gold)">02</div><div class="toc-text"><div class="toc-title">需求分析</div><div class="toc-desc">业务需求与非功能需求</div></div></div>
+      <div class="toc-item" style="border-color:var(--green)"><div class="toc-num" style="color:var(--green)">03</div><div class="toc-text"><div class="toc-title">技术方案</div><div class="toc-desc">架构 · 对话隔离 · 路径沙箱</div></div></div>
+      <div class="toc-item" style="border-color:var(--orange)"><div class="toc-num" style="color:var(--orange)">04</div><div class="toc-text"><div class="toc-title">总结回顾与未来展望</div><div class="toc-desc">成果 · 经验 · 规划</div></div></div>
+    </div>
+  </section>
+
+  <!-- 3 项目背景 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label">01 项目背景</span>
+    <h2 class="big-title">行政办公的痛点与平台目标</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="color:var(--red);margin-bottom:16px;font-size:20px">⚠ 现状与痛点</h3>
+        <ul class="feature-list">
+          <li>文件零散堆积，归档整理耗时费力</li>
+          <li>会议纪要人工整理，易遗漏待办事项</li>
+          <li>公文写作格式不统一，效率低下</li>
+          <li>多部门文件混存，存在数据安全隐患</li>
+          <li>重复劳动多，行政人员价值未充分释放</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--accent);margin-bottom:16px;font-size:20px">✦ 平台建设目标</h3>
+        <ul class="feature-list gold">
+          <li>以 AI 技能替代重复性行政工作</li>
+          <li>文件归档、会议纪要、公文写作自动化</li>
+          <li>输出格式标准化、规范化</li>
+          <li>多会话隔离，保障部门数据安全</li>
+          <li>技能化架构，能力可按需扩展</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 需求分析 - 业务需求 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label gold">02 需求分析</span>
+    <h2 class="big-title">核心业务需求 — 三大行政技能</h2>
+    <p class="lead">围绕行政办公三大高频场景，提供 AI 技能化解决方案</p>
+    <div class="grid-3">
+      <div class="skill-card"><div class="skill-head c1"><div class="icon">📁</div><h3>文件归档</h3><div class="en">file-archive</div></div><div class="skill-body">按年份/业务类型分类整理<br>规划目录结构 · 文件移动<br>重命名建议 · 冲突处理<br>先方案后执行，可控可信</div></div>
+      <div class="skill-card"><div class="skill-head c2"><div class="icon">📝</div><h3>会议纪要</h3><div class="en">meeting-minutes</div></div><div class="skill-body">从会议记录提取结构化信息<br>议题 · 讨论 · 决定 · 待办<br>多文件协同生成正式纪要<br>不虚构，不确定信息明确标记</div></div>
+      <div class="skill-card"><div class="skill-head c3"><div class="icon">📄</div><h3>行政公文</h3><div class="en">official-document</div></div><div class="skill-body">通知/公告/请示/汇报/函件<br>事实准确，缺失用占位符<br>正式简洁，格式规范<br>可输出 Word/PDF 文件</div></div>
+    </div>
+  </section>
+
+  <!-- 5 需求分析 - 非功能需求 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label gold">02 需求分析</span>
+    <h2 class="big-title">非功能需求 — 安全与可扩展</h2>
+    <div class="challenge">
+      <div class="challenge-row" style="border-color:var(--red)">
+        <div class="c-title">🔒 数据安全隔离</div>
+        <div class="c-prob" style="color:var(--text)">多部门并发时，A 部门文件不可被 B 部门访问</div>
+        <div class="c-sol" style="color:var(--text)">上传文件、生成文档严格隔离</div>
+      </div>
+      <div class="challenge-row" style="border-color:var(--orange)">
+        <div class="c-title">🛡️ 路径访问控制</div>
+        <div class="c-prob" style="color:var(--text)">防止越权访问（../../etc/passwd）</div>
+        <div class="c-sol" style="color:var(--text)">LLM 只能看到沙箱内虚拟路径</div>
+      </div>
+      <div class="challenge-row" style="border-color:var(--gold)">
+        <div class="c-title">⚡ 执行可控</div>
+        <div class="c-prob" style="color:var(--text)">文件移动/重命名等高风险操作</div>
+        <div class="c-sol" style="color:var(--text)">先出方案，用户确认后再执行</div>
+      </div>
+      <div class="challenge-row" style="border-color:var(--accent)">
+        <div class="c-title">🔧 可扩展性</div>
+        <div class="c-prob" style="color:var(--text)">业务能力需持续增加</div>
+        <div class="c-sol" style="color:var(--text)">技能化架构，新增 SKILL.md 即可</div>
+      </div>
+      <div class="challenge-row" style="border-color:var(--green)">
+        <div class="c-title">🤖 多模态协同</div>
+        <div class="c-prob" style="color:var(--text)">Word/PDF/Excel/图片多种输入</div>
+        <div class="c-sol" style="color:var(--text)">技能间可协同调用</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 业务实现流程 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label gold">02 需求分析</span>
+    <h2 class="big-title">业务实现流程 — 三大技能工作流</h2>
+    <div class="iso-grid">
+      <!-- 文件归档 -->
+      <div class="iso-card"><div class="iso-head c1">📁 文件归档</div>
+        <div class="iso-body" style="font-size:13px;padding:16px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--accent);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">1</span><span>盘点当前会话文件</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--accent);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">2</span><span>按规则/关键词/内容/日期分类</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--accent);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">3</span><span>必要时读取文件内容辅助判断</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--accent);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">4</span><span>用户确认后建目录→移动文件</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--accent);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">5</span><span>汇报结果，可选统一重命名</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- 会议纪要 -->
+      <div class="iso-card"><div class="iso-head c2">📝 会议纪要</div>
+        <div class="iso-body" style="font-size:13px;padding:16px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">1</span><span>提取会议基础信息（时间/人员）</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">2</span><span>按实际内容划分议题</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">3</span><span>分类：讨论/结论/待办事项</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">4</span><span>按模板结构生成正式纪要</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">5</span><span>自检：人员/时间/决策/待办</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- 行政公文 -->
+      <div class="iso-card"><div class="iso-head c3">📄 行政公文</div>
+        <div class="iso-body" style="font-size:13px;padding:16px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--orange);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">1</span><span>识别文书类型/对象/语气</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--orange);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">2</span><span>获取事实（Word→get_file_content）</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--orange);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">3</span><span>Excel 数据委托 excel-agent</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--orange);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">4</span><span>按文书结构组织正文</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="background:var(--orange);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">5</span><span>自检事实/语气，可转 Word/PDF</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:20px;font-size:13px;color:var(--muted)">* 三个技能均遵循"不虚构事实、不擅自修改、用户确认后执行"的安全原则</p>
+  </section>
+
+  <!-- 7 技术方案 - 总体架构 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label">03 技术方案</span>
+    <h2 class="big-title">总体架构</h2>
+    <div class="card" style="width:100%;max-width:1100px">
+      <div style="background:var(--primary);color:#fff;padding:18px;border-radius:12px;text-align:center;font-size:18px;font-weight:700;margin-bottom:18px">LLM 大脑 — 自然语言理解与决策</div>
+      <div style="text-align:center;color:var(--accent);font-weight:700;margin-bottom:12px">↓ Middleware 中间件链</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+        <div style="background:var(--light-blue);padding:14px 20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;color:var(--primary)">FileMiddle</span><span style="font-size:13px;color:var(--muted)">路径双向转换 + 技能复制到线程目录</span></div>
+        <div style="background:var(--light-blue);padding:14px 20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;color:var(--primary)">ExecuteMiddle</span><span style="font-size:13px;color:var(--muted)">run_command，cwd 设为线程目录</span></div>
+        <div style="background:var(--light-blue);padding:14px 20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;color:var(--primary)">SkillsMiddleware</span><span style="font-size:13px;color:var(--muted)">技能加载注入（my_backend）</span></div>
+        <div style="background:var(--light-blue);padding:14px 20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;color:var(--primary)">其他中间件</span><span style="font-size:13px;color:var(--muted)">限流 / MinIO 对象存储</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:#f0f6fc;padding:14px;border-radius:10px;text-align:center;font-size:13px;font-weight:700;color:var(--accent)">工具层：文件工具 + 用户工具 + MCP + excel-agent</div>
+        <div style="background:#f0f6fc;padding:14px;border-radius:10px;text-align:center;font-size:13px;font-weight:700;color:var(--accent)">ThreadIsolatedBackend（root=/te/{tid}）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 技术方案 - 对话隔离（核心） -->
+  <section class="slide">
+    <div class="slide-header" style="background:linear-gradient(90deg,var(--gold),var(--accent))"></div>
+    <span class="section-label gold">03 技术方案 · 核心</span>
+    <h2 class="big-title">对话隔离 — 多用户数据安全基石</h2>
+    <div class="warn-box"><div class="warn-title">为什么需要对话隔离？</div><p>行政办公涉及人事、财务、合同等敏感文件，必须严格隔离；多用户同时使用时防止串档和越权访问。</p></div>
+    <div class="iso-grid">
+      <div class="iso-card"><div class="iso-head c1">线程级目录隔离</div><div class="iso-body">每个 thread_id → <code style="background:#f0f6fc;padding:2px 6px;border-radius:4px">/te/{tid}/</code><br>用户文件、技能、生成物均在此目录<br>A 会话写 data.txt 不影响 B 会话</div></div>
+      <div class="iso-card"><div class="iso-head c2">虚拟路径沙箱</div><div class="iso-body">LLM 只看到 <code style="background:#f0f6fc;padding:2px 6px;border-radius:4px">/user_upload/ /skills/</code><br>真实路径 /te/{tid}/... 被隐藏<br>防止 ../../ 越权访问</div></div>
+      <div class="iso-card"><div class="iso-head c3">子进程工作目录隔离</div><div class="iso-body">run_command 的 cwd = <code style="background:#f0f6fc;padding:2px 6px;border-radius:4px">/te/{tid}</code><br>mkdir/move 不污染项目目录<br>与 backend 视图一致</div></div>
+    </div>
+  </section>
+
+  <!-- 8 技术方案 - 路径沙箱 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label">03 技术方案</span>
+    <h2 class="big-title">路径沙箱机制</h2>
+    <div class="path-grid">
+      <div class="path-box"><h4 style="color:var(--accent)">LLM 虚拟视角（沙箱内）</h4><pre>/
+├── user_upload/      # 用户上传文件
+├── skills/           # 可用技能
+└── 行政办公/          # Agent 创建目录
+    ├── 2025/会议材料/
+    └── 2026/采购资料/</pre></div>
+      <div class="arrow">⇄</div>
+      <div class="path-box"><h4 style="color:var(--green)">真实磁盘路径（线程隔离）</h4><pre>/te/{tid}/
+├── user_upload/      # 仅当前会话可见
+├── skills/           # 从 content/skills 复制
+└── 行政办公/
+    ├── 2025/会议材料/
+    └── 2026/采购资料/</pre></div>
+    </div>
+    <div class="trans-grid">
+      <div class="card"><h4 style="color:var(--accent);margin-bottom:12px">入参：虚拟 → 真实</h4><p style="font-size:14px;line-height:1.8">LLM 传入 <code>/user_upload/a.txt</code><br>change_file_path → <code>/te/{tid}/user_upload/a.txt</code><br>工具操作真实磁盘路径</p></div>
+      <div class="card"><h4 style="color:var(--green);margin-bottom:12px">出参：真实 → 虚拟</h4><p style="font-size:14px;line-height:1.8">工具返回 <code>/te/{tid}/行政办公/2025/</code><br>剥离 /te/{tid} 前缀<br>LLM 看到 <code>/行政办公/2025/</code></p></div>
+    </div>
+  </section>
+
+  <!-- 9 技术方案 - 关键挑战 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label">03 技术方案</span>
+    <h2 class="big-title">关键技术挑战与解决</h2>
+    <div class="challenge">
+      <div class="challenge-row" style="border-color:var(--accent)">
+        <div class="c-title">双 Backend 不统一</div>
+        <div class="c-prob">skills_backend(root=content) 与 my_backend(root=/te/{tid}) 并存，技能无法访问用户文件</div>
+        <div class="c-sol">SkillsMiddleware 改用 my_backend，FileMiddle 先复制技能再加载</div>
+      </div>
+      <div class="challenge-row" style="border-color:var(--green)">
+        <div class="c-title">read_file 路径双重嵌套</div>
+        <div class="c-prob">内置工具需虚拟路径 /skills/，用户工具需真实路径 /te/{tid}/skills/，混用导致 /te/{tid}/te/{tid}/...</div>
+        <div class="c-sol">change_file_path 增加 virtual 参数，按工具类型返回不同路径</div>
+      </div>
+      <div class="challenge-row" style="border-color:var(--orange)">
+        <div class="c-title">run_command 污染项目目录</div>
+        <div class="c-prob">subprocess.Popen 未指定 cwd，mkdir 把目录建到项目根目录</div>
+        <div class="c-sol">cwd 设为 ru.get_thread_dir()，子进程在线程目录执行</div>
+      </div>
+      <div class="challenge-row" style="border-color:var(--red)">
+        <div class="c-title">技能加载顺序错位</div>
+        <div class="c-prob">SkillsMiddleware 扫描早于 FileMiddle 复制技能，导致技能找不到</div>
+        <div class="c-sol">调整中间件顺序：FileMiddle → SkillsMiddleware</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 验证结果 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label">03 技术方案</span>
+    <h2 class="big-title">验证结果</h2>
+    <table class="verify-table">
+      <thead><tr><th style="width:180px">测试维度</th><th>验证内容</th><th style="width:100px">结果</th></tr></thead>
+      <tbody>
+        <tr><td>文件归档技能</td><td>mkdir 建目录在 /te/{tid}/下，move 移动成功，分类准确</td><td class="pass">✓ 通过</td></tr>
+        <tr><td>会议纪要技能</td><td>读取会议记录 → 提取议题/决定/待办 → 生成规范纪要</td><td class="pass">✓ 通过</td></tr>
+        <tr><td>行政公文技能</td><td>根据材料生成会议通知，缺失信息用占位符，格式规范</td><td class="pass">✓ 通过</td></tr>
+        <tr><td>对话隔离</td><td>A 会话文件在 B 会话不可见，目录完全独立</td><td class="pass">✓ 通过</td></tr>
+        <tr><td>路径沙箱</td><td>LLM 只看到虚拟路径，无法越权访问系统目录</td><td class="pass">✓ 通过</td></tr>
+        <tr><td>run_command</td><td>所有 shell 操作在线程目录内，不污染项目目录</td><td class="pass">✓ 通过</td></tr>
+      </tbody>
+    </table>
+    <div class="result-banner">三大业务技能运行正常 · 对话隔离验证通过 · 路径沙箱有效防护</div>
+  </section>
+
+  <!-- 11 总结回顾 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label" style="background:var(--orange)">04 总结回顾</span>
+    <h2 class="big-title">项目成果与关键经验</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="color:var(--accent);margin-bottom:16px;font-size:20px">项目成果</h3>
+        <ul class="feature-list">
+          <li>落地三大行政业务技能，覆盖核心场景</li>
+          <li>实现对话隔离，保障多用户数据安全</li>
+          <li>虚拟路径沙箱统一 LLM 视角，防越权</li>
+          <li>技能化架构，能力可按需扩展</li>
+          <li>人机协同模式，先方案后执行，可控可信</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--gold);margin-bottom:16px;font-size:20px">关键经验</h3>
+        <ul class="feature-list gold">
+          <li>统一 Backend 是会话隔离的基础</li>
+          <li>路径转换必须区分工具类型</li>
+          <li>子进程 cwd 必须与 backend 对齐</li>
+          <li>中间件顺序决定数据流向</li>
+          <li>虚拟路径让 LLM 视角统一且安全</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 未来展望 -->
+  <section class="slide">
+    <div class="slide-header"></div>
+    <span class="section-label" style="background:var(--orange)">04 未来展望</span>
+    <h2 class="big-title">后续规划</h2>
+    <div class="challenge">
+      <div class="future-row"><div class="f-title">扩展业务技能</div><div class="f-desc">新增人事、财务、合同、采购等行政技能，覆盖更全面办公场景</div></div>
+      <div class="future-row"><div class="f-title">完善隔离机制</div><div class="f-desc">加强 MCP 工具路径隔离，增加技能运行审计与权限管控</div></div>
+      <div class="future-row"><div class="f-title">存储架构升级</div><div class="f-desc">支持分布式文件存储后端，适配大规模部署</div></div>
+      <div class="future-row"><div class="f-title">技能生态建设</div><div class="f-desc">优化技能热加载与版本管理，建立技能市场</div></div>
+      <div class="future-row"><div class="f-title">智能化增强</div><div class="f-desc">引入更多多模态能力，提升复杂文档理解与生成质量</div></div>
+    </div>
+  </section>
+
+  <!-- 13 谢谢 -->
+  <section class="slide thanks">
+    <h1>谢谢聆听</h1>
+    <div class="sub">行政办公智能平台</div>
+    <div class="qa">Q & A</div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)" title="上一页">‹</button>
+  <button onclick="go(1)" title="下一页">›</button>
+</div>
+<div class="page-indicator" id="pi">1 / 13</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+let cur=0;
+const total=slides.length;
+function show(i){
+  slides.forEach((s,idx)=>{s.classList.remove('active','prev');if(idx<i)s.classList.add('prev');if(idx===i)s.classList.add('active')});
+  document.getElementById('progress').style.width=(i+1)/total*100+'%';
+  document.getElementById('pi').textContent=(i+1)+' / '+total;
+}
+function go(d){cur=Math.max(0,Math.min(total-1,cur+d));show(cur)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  if(e.key==='Home'){cur=0;show(0)}
+  if(e.key==='End'){cur=total-1;show(cur)}
+});
+// 触摸滑动
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(dx<-50)go(1);if(dx>50)go(-1)});
+show(0);
+</script>
+</body>
+</html>

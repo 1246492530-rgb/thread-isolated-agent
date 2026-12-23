@@ -1,0 +1,10 @@
+langchain
+langchain_openai
+dotenv
+deepagents
+minio
+markitdown[all]
+langchain-mcp-adapters
+mcp
+fastapi
+pypandoc
